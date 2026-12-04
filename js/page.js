@@ -12,3 +12,14 @@ login.addEventListener('submit', async (event) => {
   await playIntro();              // zoom + book opening
   book.hidden = false;            // CSS makes the two pages fade in
 });
+
+// Tabs: clicking one shows its layouts (on both pages) and hides the others.
+const tabs = document.querySelectorAll('.tabs button');
+const layouts = document.querySelectorAll('.layout');
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => {
+    for (const other of tabs) other.classList.toggle('active', other === tab);
+    for (const layout of layouts) layout.hidden = layout.dataset.tab !== tab.dataset.tab;
+  });
+}
