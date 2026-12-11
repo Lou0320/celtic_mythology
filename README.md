@@ -3,7 +3,7 @@
 Run the website:
 
 ```
-python3 js/server.py
+python3 server.py
 ```
 
 Then open http://localhost:8000
@@ -14,4 +14,4 @@ Then open http://localhost:8000
 | `index.css` | Blur, log in card, page fade-in |
 | `js/page.js` | Log in → intro → show the pages |
 | `js/scene.js` | 3D scene: desk, lamps, book, camera zoom |
-| `js/server.py` | Tiny local web server |
+| `server.py` | Tiny local web server |

@@ -1,6 +1,6 @@
 """Tiny local web server for the project.
 
-Run it from anywhere:   python3 js/server.py
+Run it from anywhere:   python3 server.py
 Then open:              http://localhost:8000
 """
 from functools import partial
@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 PORT = 8000
-ROOT = Path(__file__).resolve().parent.parent # the project folder (one level above js/)
+ROOT = Path(__file__).resolve().parent  # the project folder (where this file lives)
 
 
 class Handler(SimpleHTTPRequestHandler):
