@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 PORT = 8000
-ROOT = Path(__file__).resolve().parent.parent  # the project folder (one level above js/)
+ROOT = Path(__file__).resolve().parent.parent # the project folder (one level above js/)
 
 
 class Handler(SimpleHTTPRequestHandler):

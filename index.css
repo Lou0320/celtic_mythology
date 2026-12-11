@@ -4,7 +4,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   overflow: hidden;
 }
-[hidden] { display: none !important; }   /* hidden things stay hidden, whatever their style */
+[hidden] { display: none !important; } /* hidden things stay hidden, whatever their style */
 
 /* I - 3D scene */
 #scene {
@@ -13,7 +13,7 @@ body {
   width: 100vw;
   height: 100vh;
   filter: blur(10px);
-  transform: scale(1.05);              /* hides the soft edges of the blur */
+  transform: scale(1.05); /* hides the soft edges of the blur */
   transition: filter 1s, transform 1s;
 }
 body.started #scene {
@@ -79,29 +79,29 @@ body.started #login {
 #book {
   position: fixed;
   inset: 0;
-  margin: auto;                          /* centred, and the same size as the 3D book: */
-  width: min(94vw, 94vh * 1.47);         /* 94 = book height on screen (in %), 1.47 = book width / height */
+  margin: auto; /* centred, and the same size as the 3D book: */
+  width: min(94vw, 94vh * 1.47); /* 94 = book height on screen (in %), 1.47 = book width / height */
   aspect-ratio: 1.47;
-  font-size: min(1.6vw, 1.6vh * 1.47);   /* text and tabs grow with the book */
-  --ink: #3a2615;                        /* colour of the drawn lines */
+  font-size: min(1.6vw, 1.6vh * 1.47); /* text and tabs grow with the book */
+  --ink: #3a2615; /* colour of the drawn lines */
   display: grid;
-  grid-template-columns: 1fr 1fr;     /* left page | right page */
+  grid-template-columns: 1fr 1fr; /* left page | right page */
 
   /* Make everything look printed on the 3D paper: */
-  mix-blend-mode: multiply;              /* the ink is mixed with the paper below, so its shadows and stains show through */
-  perspective: 120em;                    /* allows the pages to be tilted in 3D (see .page.left / .page.right) */
+  mix-blend-mode: multiply; /* the ink is mixed with the paper below, so its shadows and stains show through */
+  perspective: 120em; /* allows the pages to be tilted in 3D (see .page.left / .page.right) */
 }
 /* Each page slopes slightly down into the fold of the book, like the 3D pages do. */
 .page.left  { transform-origin: right center; transform: rotateY(5deg); }
 .page.right { transform-origin: left center;  transform: rotateY(-5deg); }
 .page {
-  padding: 9% 8% 8%;                     /* top, sides, bottom: like the margins of a real book */
+  padding: 9% 8% 8%; /* top, sides, bottom: like the margins of a real book */
   display: flex;
   flex-direction: column;
   color: var(--ink);
   animation: appear 1.2s ease-out both;
 }
-.page.right { animation-delay: 0.6s; }  /* the right page appears just after the left one */
+.page.right { animation-delay: 0.6s; } /* the right page appears just after the left one */
 
 @keyframes appear {
   from { opacity: 0; translate: 0 20px; }
@@ -118,12 +118,12 @@ body.started #login {
    a decorated double frame, plus a small ornament in the middle of the top and bottom edges. */
 .box,
 .panel {
-  --frame: 2.2em;                                      /* thickness of the frame */
-  position: relative;                                  /* so the edge ornaments can be placed on it */
+  --frame: 2.2em; /* thickness of the frame */
+  position: relative; /* so the edge ornaments can be placed on it */
   border: var(--frame) solid transparent;
-  border-image: url(images/frame.svg) 40;              /* frame + corner ornaments (40 = size of a corner in the drawing) */
+  border-image: url(images/frame.svg) 40; /* frame + corner ornaments (40 = size of a corner in the drawing) */
 }
-.box { --frame: 1.8em; }                               /* finer frame for the boxes than for the big panel */
+.box { --frame: 1.8em; } /* finer frame for the boxes than for the big panel */
 
 .box:not(.title)::before,
 .box:not(.title)::after,
@@ -132,37 +132,37 @@ body.started #login {
   content: "";
   position: absolute;
   left: 50%;
-  translate: -50% 0;                                   /* centred */
+  translate: -50% 0; /* centred */
   width: min(6em, 50%);
-  aspect-ratio: 100 / 24;                              /* same shape as the drawing */
+  aspect-ratio: 100 / 24; /* same shape as the drawing */
   background: url(images/ornament.svg) center / contain no-repeat;
 }
-.box::before, .panel::before { top: calc(var(--frame) * -0.85); }     /* sits just under the frame's lines */
-.box::after,  .panel::after  { bottom: calc(var(--frame) * -0.85); rotate: 180deg; }   /* bottom one is upside down */
+.box::before, .panel::before { top: calc(var(--frame) * -0.85); } /* sits just under the frame's lines */
+.box::after,  .panel::after  { bottom: calc(var(--frame) * -0.85); rotate: 180deg; } /* bottom one is upside down */
 
 /* Map tab */
-.map-left  { grid-template-rows: 55fr 45fr; }    /* map on top, story of the pin below */
-.map-right { grid-template-rows: 1fr 2fr; }      /* explanation on top, free space below */
+.map-left  { grid-template-rows: 55fr 45fr; } /* map on top, story of the pin below */
+.map-right { grid-template-rows: 1fr 2fr; } /* explanation on top, free space below */
 
 /* Stories tab */
 .stories-left {
-  grid-template-columns: 2fr 1fr;                /* representation | location */
-  grid-template-rows: 0.45fr 1.3fr 2fr;          /* title, pictures, story */
+  grid-template-columns: 2fr 1fr; /* representation | location */
+  grid-template-rows: 0.45fr 1.3fr 2fr; /* title, pictures, story */
 }
 .stories-left .title,
-.stories-left .story { grid-column: 1 / -1; }   /* full width */
+.stories-left .story { grid-column: 1 / -1; } /* full width */
 .stories-right {
-  grid-template-columns: 2fr 1fr;                /* timer | item */
-  grid-template-rows: 1fr 0.4fr 1fr;             /* explanation, space, timer + item */
+  grid-template-columns: 2fr 1fr; /* timer | item */
+  grid-template-rows: 1fr 0.4fr 1fr; /* explanation, space, timer + item */
 }
 .stories-right .explain { grid-column: 1 / -1; }
 .stories-right .timer,
 .stories-right .item { grid-row: 3; }
 
 /* Character tab */
-.character-left  { grid-template-rows: 1.1fr 1fr; }       /* character on top, inventory below */
+.character-left  { grid-template-rows: 1.1fr 1fr; } /* character on top, inventory below */
 .character-left .portrait { width: 50%; justify-self: center; }
-.character-right { grid-template-rows: 0.8fr 1.5fr; }     /* explanation, zoom on the item */
+.character-right { grid-template-rows: 0.8fr 1.5fr; } /* explanation, zoom on the item */
 
 /* V - Tabs and panel of the right page */
 .tabs {
@@ -173,19 +173,19 @@ body.started #login {
 .tabs button {
   width: 4.2em;
   height: 3.6em;
-  margin-bottom: -1px;                   /* tabs sit on the panel's top line */
+  margin-bottom: -1px; /* tabs sit on the panel's top line */
   border: 1px solid var(--ink);
   border-bottom: none;
-  border-radius: 0.3em 0.3em 0 0;       /* almost square, like old book tabs */
-  outline: 1px solid var(--ink);        /* a second fine line around the tab, like the frames */
+  border-radius: 0.3em 0.3em 0 0; /* almost square, like old book tabs */
+  outline: 1px solid var(--ink); /* a second fine line around the tab, like the frames */
   outline-offset: -0.25em;
-  background: rgba(110, 80, 40, 0.12);  /* inactive tabs are slightly darker */
+  background: rgba(110, 80, 40, 0.12); /* inactive tabs are slightly darker */
   color: var(--ink);
   cursor: pointer;
 }
 .tabs button.active {
-  position: relative;                    /* the selected tab goes in front of the panel's line */
-  background: none;                      /* the selected tab is the same as the panel: it looks attached to it */
+  position: relative; /* the selected tab goes in front of the panel's line */
+  background: none; /* the selected tab is the same as the panel: it looks attached to it */
 }
 .tabs svg {
   width: 2.4em;

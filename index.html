@@ -19,10 +19,10 @@
 </head>
 <body>
 
-  <!-- I - The 3D scene (blurred until the user logs in) -->
+  <!-- 3D scene (blurred until the user logs in) -->
   <canvas id="scene"></canvas>
 
-  <!-- II - The log in card (accounts don't work yet: both buttons just start) -->
+  <!-- The log in card (accounts don't work yet: both buttons just start) -->
   <form id="login">
     <h1>Log in</h1>
     <input name="username" placeholder="Username" autocomplete="username">
@@ -31,26 +31,24 @@
     <button class="link">Create an account</button>
   </form>
 
-  <!-- III - The two pages of the open book (shown after the zoom).
-       Each tab has its own layout on both pages (same data-tab name).
-       Clicking a tab shows its layouts and hides the others (see page.js). -->
+  <!-- The two pages of the open book (shown after the zoom). Each tab has its own layout on both pages (same data-tab name). Clicking a tab shows its layouts and hides the others (see page.js). -->
   <main id="book" hidden>
 
     <!-- Left page -->
     <section class="page left">
       <div class="layout map-left" data-tab="map">
-        <div class="box"></div>                       <!-- map with the pins -->
-        <div class="box"></div>                       <!-- the story of the selected pin -->
+        <div class="box"></div> <!-- map with the pins -->
+        <div class="box"></div> <!-- the story of the selected pin -->
       </div>
       <div class="layout stories-left" data-tab="stories" hidden>
-        <div class="box title"></div>                 <!-- title -->
-        <div class="box"></div>                       <!-- representation -->
-        <div class="box"></div>                       <!-- location -->
-        <div class="box story"></div>                 <!-- story -->
+        <div class="box title"></div> <!-- title -->
+        <div class="box"></div> <!-- representation -->
+        <div class="box"></div> <!-- location -->
+        <div class="box story"></div> <!-- story -->
       </div>
       <div class="layout character-left" data-tab="character" hidden>
-        <div class="box portrait"></div>              <!-- the character -->
-        <div class="box"></div>                       <!-- inventory -->
+        <div class="box portrait"></div> <!-- the character -->
+        <div class="box"></div> <!-- inventory -->
       </div>
     </section>
 
@@ -76,16 +74,16 @@
 
       <div class="panel">
         <div class="layout map-right" data-tab="map">
-          <div class="box"></div>                     <!-- explanation of the website -->
+          <div class="box"></div> <!-- explanation of the website -->
         </div>
         <div class="layout stories-right" data-tab="stories" hidden>
-          <div class="box explain"></div>             <!-- explanation of how stories work -->
-          <div class="box timer"></div>               <!-- timer for the reward -->
-          <div class="box item"></div>                <!-- item you can gain -->
+          <div class="box explain"></div> <!-- explanation of how stories work -->
+          <div class="box timer"></div> <!-- timer for the reward -->
+          <div class="box item"></div> <!-- item you can gain -->
         </div>
         <div class="layout character-right" data-tab="character" hidden>
-          <div class="box"></div>                     <!-- explanation of how customisation works -->
-          <div class="box zoom"></div>                <!-- zoom on the selected item -->
+          <div class="box"></div> <!-- explanation of how customisation works -->
+          <div class="box zoom"></div> <!-- zoom on the selected item -->
         </div>
       </div>
     </section>
